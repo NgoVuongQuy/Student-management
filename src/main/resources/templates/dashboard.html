@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link th:href="@{/css/style.css}" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+  <style>
+    .list-group {
+      margin: 10px 0px;
+      list-style: none;
+      padding: 0;
+      width: 90%
+    }
+
+    .list-group-item {
+      background: var(--color-light);
+      padding: 10px;
+      border-radius: var(--border-radius-1);
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .col-lg-4,
+    .col-lg-8 {
+      padding-left: 12px;
+    }
+
+    .col-lg-4 {
+      flex: 0 0 auto;
+      width: 33.3333333%;
+    }
+
+    .col-lg-8 {
+      flex: 0 0 auto;
+      width: 66.6666667%;
+    }
+
+    .col-lg-4 p {
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--color-light);
+    }
+
+    .table th {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .table tbody tr:hover {
+      background: var(--color-light);
+    }
+
+    .stat-box {
+      background: var(--color-white);
+      padding: 15px;
+      border-radius: var(--border-radius-2);
+      box-shadow: var(--box-shadow);
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      color: var(--color-dark);
+    }
+
+    .chart-wrapper {
+      position: relative;
+      display: flex;
+      margin: 20px 0px;
+      height: 400px;
+      background: white;
+      padding: 20px 20px 60px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .y-axis {
+      width: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 10px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .bar-chart {
+      flex-grow: 1;
+      position: relative;
+      margin-left: 20px;
+      border-left: 1px solid #ddd;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .grid-lines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+    }
+
+    .grid-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .bars-container {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      height: 100%;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .bar-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 60px;
+      height: 100%;
+      position: relative;
+    }
+
+    .bar {
+      width: 40px;
+      background: var(--color-primary, #3b82f6);
+      position: absolute;
+      bottom: 0;
+      border-radius: 4px 4px 0 0;
+      transition: all 0.3s ease;
+    }
+
+    .bar:hover {
+      background: var(--color-primary-variant, #2563eb);
+      transform: scaleY(1.02);
+    }
+
+    .bar-value {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      font-size: 12px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .bar-label {
+      position: absolute;
+      top: 100%;
+      left: 20px;
+      transform: rotate(45deg);
+      transform-origin: left top;
+      font-size: 12px;
+      color: #666;
+      padding-top: 5px;
+    }
+
+    .bar::after {
+      content: attr(data-value) " student";
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: black;
+      color: white;
+      padding: 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .bar:hover::after {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <aside>
+      <div class="top">
+        <div class="logo">
+          <h2> INT<span class="danger">ELLOS</span></h2>
+        </div>
+        <div class="close" id="close-btn">
+          <span class="material-icons-sharp">close</span>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <a th:href="@{/dashboard}" class="active">
+          <span class=" material-icons-sharp">dashboard </span>
+          <h3> Dashboard</h3>
+        </a>
+        <a th:href="@{/students/list}">
+          <span class=" material-icons-sharp">person_outline</span>
+          <h3> Students</h3>
+        </a>
+        <a th:href="@{/courses/list}">
+          <span class=" material-icons-sharp">import_contacts</span>
+          <h3> Courses</h3>
+        </a>
+        <a th:href="@{/enrollments/enroll}">
+          <span class=" material-icons-sharp">app_registration</span>
+          <h3> Course registration</h3>
+        </a>
+        <a href="#">
+          <span class=" material-icons-sharp">logout</span>
+          <h3> Logout</h3>
+        </a>
+      </div>
+    </aside>
+
+    <main>
+      <div class="table-container">
+        <div class="row">
+          <div class="col-lg-4">
+            <h3>List of students registered for only one course: </h3>
+            <ul class="list-group">
+              <li th:each="student : ${studentsWithOneCourse}" class="list-group-item">
+                <span th:text="${student.Name}"></span>
+                <br/>
+                <small class="text-muted">Course: <span th:text="${studentCourses.get(student.id)}"></span></small>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-8">
+            <h3> Statistics of courses with the most enrolled students.</h3>
+            <div th:if="${topCourse != null}" class="mb-4">
+              <p>
+                <strong>Course with the most enrolled students: </strong>
+                <span id="topCourse"></span>
+              </p>
+            </div>
+            <div class="chart-wrapper">
+              <div class="y-axis">
+                <div class="tick">100%</div>
+                <div class="tick">80%</div>
+                <div class="tick">60%</div>
+                <div class="tick">40%</div>
+                <div class="tick">20%</div>
+                <div class="tick">0%</div>
+              </div>
+
+              <div id="topCourse" class="bar-chart">
+                <div class="grid-lines">
+                  <div class="grid-line" style="bottom: 20%"></div>
+                  <div class="grid-line" style="bottom: 40%"></div>
+                  <div class="grid-line" style="bottom: 60%"></div>
+                  <div class="grid-line" style="bottom: 80%"></div>
+                  <div class="grid-line" style="bottom: 100%"></div>
+                </div>
+
+                <div class="bars-container">
+                  <div th:each="course : ${topCoursesPercentages}" class="bar-column">
+                    <div class="bar-value" th:text="${course.value + '%'}"></div>
+                    <div class="bar" th:style="'height: ' + ${course.value} + '%'" th:attr="data-value=${topCoursesEnrollments.get(course.key)}">
+                    </div>
+                    <div class="bar-label" th:text="${course.key}"></div>
+                  </div>
+                </div>
+                <div class="x-axis"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <aside>
+            <div class="top">
+                <div class="logo">
+<!--                    <img th:src="@{/img/Logo.png}" alt="Logo">-->
+                    <h2> INT<span class="danger">ELLOS</span></h2>
+                </div>
+                <div class="close" id="close-btn">
+                    <span class="material-icons-sharp">close</span>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <a th:href="@{/dashboard}">
+                    <span class=" material-icons-sharp">dashboard </span>
+                    <h3> Dashboard</h3>
+                </a>
+                <a th:href="@{/students/list}">
+                    <span class=" material-icons-sharp">person_outline</span>
+                    <h3> Students</h3>
+                </a>
+                <a th:href="@{/courses/list}" class="active">
+                    <span class=" material-icons-sharp">import_contacts</span>
+                    <h3> Courses</h3>
+                </a>
+                <a th:href="@{/enrollments/enroll}">
+                    <span class=" material-icons-sharp">app_registration</span>
+                    <h3> Course registration</h3>
+                </a>
+                <a href="#">
+                    <span class=" material-icons-sharp">logout</span>
+                    <h3> Logout</h3>
+                </a>
+            </div>
+        </aside>
+
+        <main>
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+            <!-- Students Table -->
+            <div class="table-container">
+                <h2>Add Courses</h2>
+                <form th:action="@{/courses/create}" th:object="${course}" method="POST">
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" th:field="*{name}" id="name" required>
+                        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"
+                            class="alert alert-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="code">Course Code:</label>
+                        <input type="text" th:field="*{code}" id="code" required>
+                        <span th:if="${#fields.hasErrors('code')}" th:errors="*{code}"
+                            class="alert alert-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="credit">Credit</label>
+                        <input type="number" th:field="*{credit}" id="credit" required>
+                        <span th:if="${#fields.hasErrors('credit')}" th:errors="*{credit}"
+                            class="alert alert-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="desc">Description:</label>
+                        <input type="text" th:field="*{desc}" id="desc">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startDate">Start date:</label>
+                        <input type="date" th:field="*{startDate}" id="startDate" required>
+                        <span th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"
+                            class="alert alert-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endDate">End date:</label>
+                        <input type="date" th:field="*{endDate}" id="endDate" required>
+                        <span th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"
+                            class="alert alert-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Course</button>
+                </form>
+            </div>
+        </main>
+
+    </div>
+</body>
+
+</html>

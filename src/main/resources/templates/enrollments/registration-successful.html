@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <aside>
+            <div class="top">
+                <div class="logo">
+                    <h2> INT<span class="danger">ELLOS</span></h2>
+                </div>
+                <div class="close" id="close-btn">
+                    <span class="material-icons-sharp">close</span>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <a th:href="@{/dashboard}">
+                    <span class=" material-icons-sharp">dashboard </span>
+                    <h3> Dashboard</h3>
+                </a>
+                <a th:href="@{/students/list}">
+                    <span class=" material-icons-sharp">person_outline</span>
+                    <h3> Students</h3>
+                </a>
+                <a th:href="@{/courses/list}">
+                    <span class=" material-icons-sharp">import_contacts</span>
+                    <h3> Courses</h3>
+                </a>
+                <a th:href="@{/enrollments/enroll}" class="active">
+                    <span class=" material-icons-sharp">app_registration</span>
+                    <h3> Course registration</h3>
+                </a>
+                <a href="#">
+                    <span class=" material-icons-sharp">logout</span>
+                    <h3> Logout</h3>
+                </a>
+            </div>
+        </aside>
+
+        <main>
+            <h1>Courses list</h1>
+            <!-- Students Table -->
+            <div class="table-container">
+                <h1>Course registration successful</h1>
+                <p>Congratulations! You have successfully registered for the course.</p>
+                <a th:href="@{/enrollments/enroll}">return</a>
+            </div>
+        </main>
+
+    </div>
+</body>
+
+</html>
